@@ -323,7 +323,7 @@ function sgpcrMove(t){ const sn=SN[t], pt=prevSD(t); if(!sn||!pt) return null; c
     let a0=wb[0]; while(!isBD(a0)&&a0<wb[1]) a0=addD(a0,1);
     html+=`<br>${names[k]} (${sh(a0)}–${sh(wb[1])}) is ${tk(w,pw)}.`;
     if(k===0&&d>=SG_WEEK_FLAG) big=1; if(k===0&&d<=-SG_WEEK_FLAG) big=-1; });
-  if(n4d!=null&&n4d>=SG_NEXT_FLAG) html+=`<div class="flag">▲ Big rise of ${n4d} ticks over the next ${n4.length} expirations: puts added for the next few days (information only; not yet tested as a signal).</div>`;
+  if(n4d!=null&&n4d>=SG_NEXT_FLAG) html+=`<div class="flag">▲ Big rise of ${n4d} ticks over the next ${n4.length} expirations: puts added for the next few days.</div>`;
   const n4f=n4d!=null&&n4d>=SG_NEXT_FLAG;   // one flag is enough when the next-4 rise is already flagged
   if(big>0&&!n4f) html+=`<div class="flag">▲ Big jump of ${wkd[0]} ticks in one day for this week: traders added a lot of puts (protection)${SG_DAILY_LEAN?'. Bullish short term':''}.</div>`;
   if(big<0&&!n4f) html+=`<div class="flag">▼ Big drop of ${-wkd[0]} ticks in one day for this week: traders added calls or closed puts${SG_DAILY_LEAN?'. Bearish short term':''}.</div>`;
