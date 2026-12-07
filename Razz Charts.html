@@ -33,7 +33,12 @@ header button.on{background:#4472C4;border-color:#4472C4;color:#fff}
 canvas{display:block}
 #tip{position:fixed;display:none;background:#fff;border:1px solid #BFBFBF;padding:4px 8px;font-size:12px;color:#404040;pointer-events:none;box-shadow:1px 1px 3px rgba(0,0,0,.15);white-space:nowrap}
 #note{position:absolute;right:14px;bottom:8px;font-size:11px;color:#A6A6A6}
-</style></head><body>
+
+/* 12/6/2026: phone - the page scrolls (the PC version fits one screen) */
+html.phone,html.phone body{height:auto!important;overflow:auto!important;-webkit-overflow-scrolling:touch}
+html.phone #main{height:auto!important}html.phone #wrap{flex:1 1 auto;height:calc(100vh - 43px);min-height:300px}
+html.phone #side{overflow:visible;height:auto;padding-bottom:16px}html.phone #side .ov{position:static}
+</style><script>/* 12/6/2026: phone mode (same test as the dashboard) - the PC layout is unchanged */try{if(Math.min(innerWidth,(screen&&screen.width)||innerWidth)<=820&&matchMedia('(pointer:coarse)').matches)document.documentElement.classList.add('phone');}catch(e){}</script></head><body>
 <header>
  <span id="tabs"></span>
  <span id="lbbar"><button id="prev" title="Previous day (←)">◀</button><input id="slider" type="range" min="0" max="0" step="1"><button id="next" title="Next day (→)">▶</button><b id="lbdate"></b></span>

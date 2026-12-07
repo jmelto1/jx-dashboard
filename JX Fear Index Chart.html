@@ -24,7 +24,10 @@ canvas.drag{cursor:grabbing}
 #thumb:hover{background:#555}
 #years{position:absolute;left:0;right:0;top:-1px;height:16px;pointer-events:none;font-size:9.5px;color:#666}
 #years span{position:absolute;top:2px;transform:translateX(-50%)}
-</style></head><body>
+
+/* 12/6/2026: phone - the page scrolls (the PC version fits one screen) */
+html.phone,html.phone body{height:auto!important;overflow:auto!important;-webkit-overflow-scrolling:touch}html.phone canvas{touch-action:pan-y}   /* up/down swipes scroll the page, sideways drags still move the chart */
+</style><script>/* 12/6/2026: phone mode (same test as the dashboard) - the PC layout is unchanged */try{if(Math.min(innerWidth,(screen&&screen.width)||innerWidth)<=820&&matchMedia('(pointer:coarse)').matches)document.documentElement.classList.add('phone');}catch(e){}</script></head><body>
 <header>
   <h1>JX Fear Index <span style="color:#888;font-size:12px;font-weight:400">through 12/04/2026</span></h1>
   <div class="legend">
