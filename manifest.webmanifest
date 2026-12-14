@@ -1,6 +1,6 @@
 {
  "name": "ARC Dashboard",
- "short_name": "ARC",
+ "short_name": "Dashboard",
  "description": "ARC trading signal dashboard",
  "start_url": "./",
  "scope": "./",
