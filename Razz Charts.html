@@ -355,8 +355,8 @@ const cv=document.getElementById('c'), ctx=cv.getContext('2d'), wrap=document.ge
 let W=0,Ht=0,G=null;
 function resize(){const r=wrap.getBoundingClientRect(), dpr=devicePixelRatio||1; W=r.width; Ht=r.height; cv.width=W*dpr; cv.height=Ht*dpr; cv.style.width=W+'px'; cv.style.height=Ht+'px'; ctx.setTransform(dpr,0,0,dpr,0,0); draw();}
 function defView(){const c=CH[tab];
-  if(tab==='filt'){ // Jerry's window: 24 weeks, Friday to Friday, starting ~20 weeks back
-    let st=addD(asof,-143); while(pd(st).getUTCDay()!==5) st=addD(st,-1); return [tms(st), tms(st)+168*DAY]; }
+  if(tab==='filt'){ // Jerry's window (12/16/2026): 24 weeks, Friday to Friday, ending on the first Friday at least 13 weeks ahead (10/2/26-3/19/27 on 12/14-12/16)
+    let en=addD(asof,91); while(pd(en).getUTCDay()!==5) en=addD(en,1); return [tms(en)-168*DAY, tms(en)]; }
   return [tms(asof)-c.back*DAY, tms(asof)+c.fwd*DAY];}
 function niceAxis(lo,hi,step){ const a=Math.floor(lo/step)*step, b=Math.ceil(hi/step)*step; return [a,b===a?a+step:b]; }
 function ticksX(t0,t1,u){ const out=[];
