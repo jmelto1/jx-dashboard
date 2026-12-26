@@ -3335,4 +3335,22 @@ addEventListener('resize',()=>{if(CALMODE)return;fitChart();drawMain();drawGauge
  document.getElementById('abtX').addEventListener('click',close);
  a.addEventListener('click',e=>{if(e.target===a)close();});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&a.classList.contains('on'))close();});})();</script>
+<script>
+(function(){const isDash=!!document.getElementById('ticker');if(isDash&&location.hash!=='#calendar')return;
+ const mm=q=>window.matchMedia&&matchMedia(q).matches;
+ if(!(navigator.standalone===true||mm('(display-mode: standalone)')||mm('(display-mode: fullscreen)')||mm('(pointer: coarse)')))return;
+ const h0=history.length,b=document.createElement('div');b.innerHTML='<button id="arcBack" type="button" aria-label="Back to the dashboard">&#8249; Dashboard</button>';
+ const k=b.firstChild;k.style.cssText='all:initial;box-sizing:border-box;position:fixed;left:0;top:0;z-index:2147483647;height:44px;padding:0 18px 0 14px;border-radius:22px;border:1px solid #4FC3F7;background:rgba(10,24,36,.92);color:#fff;font:600 16px/42px -apple-system,Segoe UI,Arial,sans-serif;white-space:nowrap;cursor:pointer;transform-origin:0 0;box-shadow:0 2px 10px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent;touch-action:manipulation';
+ document.body.appendChild(k);
+ const v=window.visualViewport,place=()=>{const z=1/((v&&v.scale)||1),w=v?v.width:innerWidth,h=v?v.height:innerHeight,x=v?v.offsetLeft:0,y=v?v.offsetTop:0;
+  k.style.transform='translate('+(x+12*z)+'px,'+(y+h-(44+22)*z)+'px) scale('+z+')';};
+ place();if(v){v.addEventListener('resize',place);v.addEventListener('scroll',place);}addEventListener('resize',place);addEventListener('scroll',place,{passive:true});addEventListener('load',place);setTimeout(place,600);
+ let busy=false;addEventListener('pageshow',()=>{busy=false;});
+ ['pointerdown','touchstart','mousedown'].forEach(t=>k.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
+ k.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();if(busy)return;busy=true;const home=()=>{if(!document.hidden)location.href=isDash?'./?home='+Date.now():'./';};
+  let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(x){}
+  try{window.close();}catch(x){}
+  setTimeout(()=>{if(document.hidden||window.closed)return;if(same&&h0>1){history.go(-(history.length-h0)-1);setTimeout(home,900);}else home();},200);});
+})();
+</script>
 </body></html>
